@@ -79,7 +79,9 @@ fi
 want_prerelease=true; [[ "$channel" == beta ]] || want_prerelease=false
 [[ "$(plutil -extract UnmoorPreRelease raw "$app/Contents/Info.plist")" == "$want_prerelease" ]] || die "Staged app channel does not match. Move the old staging directory before rebuilding."
 codesign --verify --deep --strict "$app"
-xcrun lipo "$app/Contents/MacOS/Unmoor" -verify_arch arm64 x86_64
+for arch in arm64 x86_64; do
+    xcrun lipo "$app/Contents/MacOS/Unmoor" -verify_arch "$arch"
+done
 signature=$("$signer" "${key_args[@]}" -p "$output/$zip")
 mkdir -p "$root/.build/module-cache"
 CLANG_MODULE_CACHE_PATH="$root/.build/module-cache" swift scripts/verify-update.swift "$key" "$output/$zip" "$signature"
