@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>CFBundleName</key><string>Unmoor</string>
+  <key>CFBundleDisplayName</key><string>Unmoor</string>
+  <key>CFBundleExecutable</key><string>Unmoor</string>
+  <key>CFBundleIdentifier</key><string>io.github.matthewjrallen.unmoor</string>
+  <key>CFBundlePackageType</key><string>APPL</string>
+  <key>CFBundleIconFile</key><string>Unmoor</string>
+  <key>CFBundleShortVersionString</key><string>1.0.0</string>
+  <key>CFBundleVersion</key><string>1</string>
+  <key>LSMinimumSystemVersion</key><string>14.0</string>
+  <key>LSUIElement</key><true/>
+  <key>NSHighResolutionCapable</key><true/>
+  <key>NSRemovableVolumesUsageDescription</key><string>Unmoor scans and cleans macOS metadata on the external storage you select.</string>
+  <key>SUFeedURL</key><string>https://matthewjrallen.github.io/unmoor/appcast.xml</string>
+  <key>SUPublicEDKey</key><string>u5Wcqb5F2uF6P1oOEpeW20G5E+m9AWWMNDBltqcP+38=</string>
+  <key>SURequireSignedFeed</key><true/>
+  <key>SUVerifyUpdateBeforeExtraction</key><true/>
+  <key>SUEnableAutomaticChecks</key><true/>
+  <key>SUAllowsAutomaticUpdates</key><true/>
+  <key>SUAutomaticallyUpdate</key><false/>
+  <key>SUEnableSystemProfiling</key><false/>
+  <key>UnmoorPreRelease</key><true/>
+</dict>
+</plist>

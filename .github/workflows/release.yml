@@ -1,0 +1,37 @@
+name: Publish Signed Sparkle Update
+on:
+  workflow_dispatch:
+    inputs:
+      stable:
+        description: Publish to Stable (requires explicit approval)
+        type: boolean
+        default: false
+concurrency:
+  group: unmoor-production-release
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: macos-15
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.UNMOOR_RELEASE_TOKEN }}
+      - name: Configure release Git identity
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+      - name: Package, sign, and deploy
+        env:
+          GH_TOKEN: ${{ secrets.UNMOOR_RELEASE_TOKEN }}
+          UNMOOR_SPARKLE_PRIVATE_KEY: ${{ secrets.UNMOOR_SPARKLE_PRIVATE_KEY }}
+          UNMOOR_STABLE_REQUESTED: ${{ inputs.stable }}
+        run: |
+          test -n "$GH_TOKEN" && test -n "$UNMOOR_SPARKLE_PRIVATE_KEY"
+          args=(--publish)
+          if [[ "$UNMOOR_STABLE_REQUESTED" == true ]]; then args+=(--stable); fi
+          scripts/release.sh "${args[@]}"

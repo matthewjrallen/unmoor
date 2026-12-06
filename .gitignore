@@ -1,0 +1,15 @@
+.DS_Store
+.build/
+.deps/
+.swiftpm/
+DerivedData/
+build/
+dist/
+*.xcuserstate
+xcuserdata/
+*.xcarchive
+*.local.env
+*.local.xcconfig
+*.p12
+*.p8
+*.private-key
