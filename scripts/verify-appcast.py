@@ -53,4 +53,4 @@ for item in entries:
     if not re.fullmatch(r'https://github\.com/matthewjrallen/unmoor/releases/download/v[\d.]+/Unmoor-[\d.]+\.zip', asset['url']):
         raise ValueError('Unexpected update download URL.')
     if os.getenv('UNMOOR_VERIFY_APPCAST_FLAGS') != '--offline':
-        subprocess.run(['curl', '-fsSL', '--range', '0-0', '--max-time', '45', '--retry', '2', '-o', '/dev/null', asset['url']], check=True)
+        subprocess.run(['curl', '-fsSL', '--proto', '=https', '--proto-redir', '=https', '--range', '0-0', '--max-time', '45', '--retry', '2', '-o', '/dev/null', asset['url']], check=True)

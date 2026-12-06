@@ -39,6 +39,11 @@ awk -v version="$version" '/^## / { found = $2 == version; if (readable && !foun
 scripts/dependencies.sh
 key=$(plutil -extract SUPublicEDKey raw Config/Info.plist)
 feed=$(plutil -extract SUFeedURL raw Config/Info.plist)
+https_only=(--proto '=https' --proto-redir '=https')
+if [[ "$publish" == 1 ]]; then
+    curl -sSL "${https_only[@]}" --max-time 20 -o /dev/null "$feed" \
+        || die "The Sparkle feed URL must use HTTPS throughout the redirect chain."
+fi
 signer="$root/.deps/sparkle/bin/sign_update"
 generator="$root/.deps/sparkle/bin/generate_appcast"
 key_args=(--account unmoor)
@@ -128,7 +133,7 @@ if [[ "$status" == new ]]; then
     channel_args=()
     if [[ -n "$channel" ]]; then channel_args=(--channel "$channel"); fi
     "$generator" "${key_args[@]}" ${channel_args[@]+"${channel_args[@]}"} --versions "$build" --maximum-versions 0 --maximum-deltas 0 \
-        --link "https://matthewjrallen.github.io/unmoor/" --embed-release-notes \
+        --link "${feed%appcast.xml}" --embed-release-notes \
         --download-url-prefix "https://github.com/$repo/releases/download/$tag/" "$feed_stage"
 fi
 "$signer" "${key_args[@]}" --verify "$destination"
@@ -175,7 +180,7 @@ if [[ "$is_draft" == true ]]; then gh release edit "$tag" --repo "$repo" --draft
 UNMOOR_VERIFY_APPCAST_FLAGS=--online python3 scripts/verify-appcast.py "${detail[@]}"
 public="https://github.com/$repo/releases/download/$tag"
 for asset in "${assets[@]}"; do
-    curl -fsSL --range 0-0 --retry 2 --max-time 45 -o /dev/null "$public/$asset"
+    curl -fsSL "${https_only[@]}" --range 0-0 --retry 2 --max-time 45 -o /dev/null "$public/$asset"
 done
 cp "$destination" "$publish_dir/appcast.xml"
 cp Config/pages-index.html "$publish_dir/index.html"
@@ -188,14 +193,14 @@ if ! git -C "$publish_dir" diff --cached --quiet; then
     git -C "$publish_dir" push origin HEAD:refs/heads/gh-pages
 fi
 if ! gh api "repos/$repo/pages" > "$stage/pages.json" 2>/dev/null; then
-    gh api "repos/$repo/pages" -X POST -f 'source[branch]=gh-pages' -f 'source[path]=/' >/dev/null \
+    gh api "repos/$repo/pages" -X POST -f 'source[branch]=gh-pages' -f 'source[path]=/' >/dev/null 2>&1 \
+        || gh api "repos/$repo/pages" > "$stage/pages.json" \
         || die "Configure GitHub Pages to deploy gh-pages from /(root), then rerun the release script."
-else
-    read -r branch path < <(gh api "repos/$repo/pages" --jq '.source | "\(.branch) \(.path)"')
-    [[ "$branch" == gh-pages && "$path" == / ]] || die "Configure GitHub Pages to deploy gh-pages from /(root), then rerun."
 fi
+read -r branch path < <(gh api "repos/$repo/pages" --jq '.source | "\(.branch) \(.path)"')
+[[ "$branch" == gh-pages && "$path" == / ]] || die "Configure GitHub Pages to deploy gh-pages from /(root), then rerun."
 for ((attempt=0; attempt<45; attempt++)); do
-    if curl -fsSL --max-time 20 "$feed" -o "$stage/deployed.xml" && cmp -s "$destination" "$stage/deployed.xml"; then
+    if curl -fsSL "${https_only[@]}" --max-time 20 "$feed" -o "$stage/deployed.xml" && cmp -s "$destination" "$stage/deployed.xml"; then
         "$signer" "${key_args[@]}" --verify "$stage/deployed.xml"
         printf 'Verified GitHub release %s and deployed signed appcast %s\n' "$tag" "$feed"
         exit 0

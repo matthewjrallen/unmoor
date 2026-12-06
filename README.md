@@ -10,7 +10,9 @@ Unmoor is a native macOS menu bar utility that removes macOS metadata from exter
 2. Open the DMG and drag Unmoor into Applications.
 3. Open Unmoor from Applications. Use the eject icon in the menu bar.
 
-Unmoor requires macOS 14 or later. The universal app supports Apple Silicon and Intel. Version 1.0.0 is ad hoc code-signed and has no Apple notarization ticket. If macOS blocks the first launch, first attempt to open Unmoor, then go to **System Settings → Privacy & Security** and choose **Open Anyway** for Unmoor if your Mac allows it. Use downloads from this repository. [Apple’s instructions for opening an app from an unidentified developer](https://support.apple.com/guide/mac-help/open-a-mac-app-from-an-unidentified-developer-mh40616/mac)
+Unmoor requires macOS 14 or later. The universal app supports Apple Silicon and Intel. The current pre-release is ad hoc code-signed and has no Apple notarization ticket. If macOS blocks the first launch, first attempt to open Unmoor, then go to **System Settings → Privacy & Security** and choose **Open Anyway** for Unmoor if your Mac allows it. Use downloads from this repository. [Apple’s instructions for opening an app from an unidentified developer](https://support.apple.com/guide/mac-help/open-a-mac-app-from-an-unidentified-developer-mh40616/mac)
+
+If you installed 1.0.0, download and install 1.0.1 manually once. The 1.0.0 updater URL redirects through HTTP, which macOS blocks. Subsequent checks use the direct HTTPS feed.
 
 ## Clean a drive
 

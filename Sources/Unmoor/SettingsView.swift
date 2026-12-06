@@ -140,8 +140,8 @@ struct SettingsView: View {
         Form(content: content).formStyle(.grouped).scrollIndicators(.automatic)
     }
 
-    private var version: String { Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.0.0" }
-    private var build: String { Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "1" }
+    private var version: String { Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.0.1" }
+    private var build: String { Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "2" }
 
     private func projectLink(_ label: String, _ path: String) -> some View {
         Link(label, destination: URL(string: "https://github.com/matthewjrallen/unmoor" + path)!)
